@@ -1,155 +1,49 @@
 // NEW EFFECT METHODS --------------------------------------------------
 
-
 void fade() {
-  for(byte i = 0; i < 200; i++) {
-    leds--;
-    FastLED.show();
-    FastLED.delay(10);
-    if(leds == 0) break;
-  }
-}
-
-// ALDEN START --------------------------------------------------------------
-void AldenStart() {
-  // OBJECTIVE SHADE: CRGB(52,36,80)
-//  leds = CHSV(185,48,33);
-  for(byte i = 0; i < 80; i++) {
-    if(i < 36) {
-      leds = CRGB(i,i,i);
-    } else if (i < 52) {
-      leds = CRGB(i,36,i);
-    } else {
-      leds = CRGB(52,36,i);
-    }
-    FastLED.show();
-    FastLED.delay(20);
-  }
-}
-
-// ALDEN --------------------------------------------------------------
-void Alden() {
-//  byte randomBrightness = random(20,50);
-//  byte upOrDown = random(0,2);
-//
-//  byte initial = leds[100].r;
-//  if(upOrDown == 0) {
-//    // up
-//    for(byte j = 0; j < randomBrightness; j++) {
-//      if(initial + j >= 100) break;
-//      leds = CRGB(initial + j, 0, initial + j);
-//      FastLED.show();
-//    }
-//  } else {
-//    // down
-//    for(byte j = 0; j < randomBrightness; j++) {
-//      if(initial - j <= 0) break; 
-//      leds = CRGB(initial - j, 0, initial - j);
-//      FastLED.show();
-//    }
+//  for(byte i = 0; i < 200; i++) {
+//    leds--;
+//    FastLED.show();
+//    FastLED.delay(10);
+//    if(leds == 0) break;
 //  }
-//
-//  FastLED.show();
-
-  uint16_t wave1 = beatsin16(30,17,33,0);
-  uint8_t wave2 = beatsin8(70,0,11,0);
-  uint8_t wave3 = beatsin8(80,0,11,0);
-//  byte wave1 = random(0,25);
-//  byte wave2 = random(0,25);
-//  byte wave3 = random(0,25);
-  
-  int sum = wave1 + wave2 + wave3;
-  sum = wave1;
-
-  leds = CHSV(186,48,sum);
-
-//  for(int i = 0; i < NUM_LEDS; i++) {
-//    leds[i].fadeLightBy(brightness);
-//  }
-//
-////  leds = CRGB(sum, 0, sum);
-//  FastLED.show();
-//
-//  brightness = brightness + fadeAmount;
-//  if(brightness == 0 || brightness == 255) {
-//    fadeAmount = -1 * fadeAmount;
-//  }
-  
-  FastLED.delay(5);
-}
-
-void Nadine() {
-
-  // set Nadine colors
-  for(int i = 0; i < NUM_LEDS; i++) {
-    if((i % 3 == 0) && (i % 6 != 0)) {
-      leds[i] = CRGB::White;
-      leds[i + 1] = CRGB::White;
-      leds[i + 2] = CRGB::Black;
-    } else if(i % 6 == 0) {
-      leds[i] = CRGB::Gold;
-      leds[i + 1] = CRGB::Gold;
-      leds[i + 2] = CRGB::Black;
-    }
-  }
+  leds.fadeToBlackBy(100);
   FastLED.show();
-
-  // swirling Nadine colors
-  int starttime = millis();
-  int endtime = starttime;
-  while((endtime - starttime) <= 1750) {
-    int lastR = leds[0].r;
-    int lastG = leds[0].g;
-    int lastB = leds[0].b;
-    for(int i = 0; i < NUM_LEDS - 1; i++) {
-      leds[i].r = leds[i+1].r;
-      leds[i].g = leds[i+1].g;
-      leds[i].b = leds[i+1].b;
-    }
-    leds[NUM_LEDS - 1].r = lastR;
-    leds[NUM_LEDS - 1].g = lastG;
-    leds[NUM_LEDS - 1].b = lastB;
-    FastLED.show();
-    FastLED.delay(3);
-    endtime = millis();
-  }
-
-  // set Gift Colors
-  for(int i = 0; i < NUM_LEDS; i++) {
-    if((i % 3 == 0) && (i % 6 != 0)) {
-      leds[i] = CRGB::Black;
-      leds[i + 1] = CRGB::Black;
-      leds[i + 2] = CRGB::Black;
-    } else if(i % 6 == 0) {
-      leds[i] = CRGB::Red;
-      leds[i + 1] = CRGB::Red;
-      leds[i + 2] = CRGB::Red;
-    }
-  }
-  FastLED.show();
-
-  // swirling Gift colors
-  starttime = millis();
-  endtime = starttime;
-  while((endtime - starttime) <= 1750) {
-    int firstR = leds[NUM_LEDS - 1].r;
-    int firstG = leds[NUM_LEDS - 1].g;
-    int firstB = leds[NUM_LEDS - 1].b;
-    for(int i = NUM_LEDS - 1; i >= 0; i--) {
-      leds[i].r = leds[i-1].r;
-      leds[i].g = leds[i-1].g;
-      leds[i].b = leds[i-1].b;
-    }
-    leds[0].r = firstR;
-    leds[0].g = firstG;
-    leds[0].b = firstB;
-    FastLED.show();
-    FastLED.delay(3);
-    endtime = millis();
-  }
-  
 }
 
+void Off() {
+  leds = CRGB(0,0,0);
+  FastLED.show();
+}
+
+void testing() {
+  // Health bar layout: split the long sides into two bars each, skip the short side.
+  FastLED.clear(false);
+
+  for (int i = 0; i <= 60; i++) {
+    leds[i] = CRGB(255,0,0);
+  }
+
+  leds[61] = CRGB::White;
+
+  for (int i = 62; i <= 122; i++) {
+    leds[i] = CRGB(0,0,255);
+  }
+
+  leds[172] = CRGB::White;
+
+  for (int i = 173; i <= 235; i++) {
+    leds[i] = CRGB(255,0,0);
+  }
+
+  leds[236] = CRGB::White;
+
+  for (int i = 237; i < NUM_LEDS; i++) {
+    leds[i] = CRGB(0,0,255);
+  }
+
+  FastLED.show();
+}
 
 // RUBY --------------------------------------------------------------
 void ruby() {
@@ -166,7 +60,7 @@ const TProgmemRGBPalette16 Summer_p FL_PROGMEM =
    CRGB::White, CRGB::Yellow, CRGB::Orange, CRGB::White};
 void summer() {
   gCurrentPalette = Summer_p;
-  fireNightRain(3,8,20);
+  fireNightRain(3,8);
 }
 
 // SNOW --------------------------------------------------------------
@@ -177,7 +71,7 @@ const TProgmemRGBPalette16 Snow_p FL_PROGMEM =
    CRGB::White, CRGB::White, CRGB::White, CRGB::White};
 void snow() {
   gCurrentPalette = Snow_p;
-  fireNightRain(5,2,20);
+  fireNightRain(5,2);
 }
 
 // FALL --------------------------------------------------------------
@@ -188,7 +82,7 @@ const TProgmemRGBPalette16 Fall_p FL_PROGMEM =
    CRGB::Brown, CRGB::Yellow, CRGB::Green, CRGB::Brown};
 void fall() {
   gCurrentPalette = Fall_p;
-  fireNightRain(3,6,10);
+  fireNightRain(3,6);
 }
 
 // CYBER --------------------------------------------------------------
@@ -199,7 +93,7 @@ const TProgmemRGBPalette16 Cyber_p FL_PROGMEM =
    CRGB::Yellow, CRGB::MediumBlue, CRGB::MediumBlue, 0xffffaa };
 void cyber() {
   gCurrentPalette = Cyber_p;
-  fireNightRain(10,8,20);
+  fireNightRain(8,8);
 }
 
 // DIVINE --------------------------------------------------------------
@@ -210,7 +104,7 @@ const TProgmemRGBPalette16 Divine_p FL_PROGMEM =
    CRGB::Gold, CRGB::Goldenrod, CRGB::White, CRGB::Gold};
 void divine() {
   gCurrentPalette = Divine_p;
-  fireNightRain(5,8,5);
+  fireNightRain(5,8);
 }
 
 // WINTER --------------------------------------------------------------
@@ -221,7 +115,7 @@ const TProgmemRGBPalette16 Winter_p FL_PROGMEM =
    CRGB::White, CRGB::White, CRGB::White, CRGB::White};
 void winter() {
   gCurrentPalette = Winter_p;
-  fireNightRain(3,2,5);
+  fireNightRain(3,2);
 }
 
 // TYPHOON --------------------------------------------------------------
@@ -232,7 +126,7 @@ const TProgmemRGBPalette16 Typhoon_p FL_PROGMEM =
    CRGB::Blue, CRGB::MediumBlue, CRGB::Grey, CRGB::White};
 void typhoon() {
   gCurrentPalette = Typhoon_p;
-  fireNightRain(10,8,3);
+  fireNightRain(8,8);
 }
 
 // FOREST --------------------------------------------------------------
@@ -241,9 +135,7 @@ const TProgmemRGBPalette16 Forest_p FL_PROGMEM =
       0x00F900, 0x00FC00, 0x00F600, 0x00F100, 0x00FB00, 0x00F600, 0x1FF21F, 0x1FFE1F};
 void forest() {
   gCurrentPalette = Forest_p;
-  fireNightRain(4,7,30);
-  //forest_loop(); // IT WILL TRY TO END YOUR BLOODLINE IF YOU DO IT WRONG
-  //FastLED.show(); //
+  fireNightRain(4,7);
 }
 
 // CHERRY BLOSSOM
@@ -254,7 +146,7 @@ const TProgmemRGBPalette16 Cherry_p FL_PROGMEM =
    0xFF0099,  0xFF0099,  0xFF0099,  0xFF0099 };
 void cherry() {
   gCurrentPalette = Cherry_p;
-  fireNightRain(3,7,30);
+  fireNightRain(3,7);
 }
 // DAY -----------------------------------------------------------------
 const TProgmemRGBPalette16 Day_p FL_PROGMEM =
@@ -265,7 +157,7 @@ const TProgmemRGBPalette16 Day_p FL_PROGMEM =
    
 void day() {
   gCurrentPalette = Day_p;
-  fireNightRain(2,8,30);
+  fireNightRain(2,8);
   // RGB: 255,255,135
   /*
   for(int i = 0; i < NUM_LEDS; i++) {
@@ -284,7 +176,7 @@ const TProgmemRGBPalette16 Morn_p FL_PROGMEM =
    
 void morn() {
   gCurrentPalette = Morn_p;
-  fireNightRain(2,4,20);
+  fireNightRain(2,4);
   // RGB: 255,255,135
 }
 
@@ -297,7 +189,7 @@ const TProgmemRGBPalette16 Eve_p FL_PROGMEM =
 
 void eve() {
   gCurrentPalette = Eve_p;
-  fireNightRain(3, 3, 5);
+  fireNightRain(3, 3);
 }
 
 // NIGHT ---------------------------------------------------------------
@@ -309,12 +201,12 @@ const TProgmemRGBPalette16 Night_p FL_PROGMEM =
    
 void night() {
   gCurrentPalette = Night_p;
-  fireNightRain(3,5,30);
+  fireNightRain(3,5);
 }
 
 // WATER -----------------------------------------------------------
 void water() {
-  EVERY_N_MILLISECONDS( 20) {
+  EVERY_N_MILLISECONDS( 50 ) {
     if (effect == 'w'){
       pacifica_loop();
       FastLED.show();
@@ -330,12 +222,12 @@ void flashbang() {
         leds[i] = CRGB(255,255,100);
       }
       FastLED.show();
-      delay(50);
+      FastLED.delay(50);
       for(int i = 0; i < NUM_LEDS; i++) {
         leds[i] = CRGB(0,0,0);
       }
       FastLED.show();
-      delay(50);
+      FastLED.delay(50);
     }
   }
   else{
@@ -355,19 +247,9 @@ const TProgmemRGBPalette16 Rain_p FL_PROGMEM =
 
 void rain() {
   gCurrentPalette = Rain_p;
-  fireNightRain(6,4,30);
+  fireNightRain(6,4);
 }
 
-// UPSIDE DOWN ----------------------------------------------------------------
-const TProgmemRGBPalette16 UpsideDown_p FL_PROGMEM = 
-{CRGB::Red, CRGB::Red, CRGB::Red, CRGB::Red,
-CRGB::Red, CRGB::Red, CRGB::Red, CRGB::Red,
-CRGB::DarkRed, CRGB::DarkRed, CRGB::DarkRed, CRGB::DarkRed,
-CRGB::DarkRed, CRGB::DarkRed, CRGB::DarkRed, CRGB::DarkRed};
-void strange() {
-  gCurrentPalette = UpsideDown_p;
-  fireNightRain(5,2,30);
-}
 
 // FIRE ----------------------------------------------------------------
 const TProgmemRGBPalette16 Fire_p FL_PROGMEM =
@@ -378,7 +260,7 @@ const TProgmemRGBPalette16 Fire_p FL_PROGMEM =
 
 void fire() {
   gCurrentPalette = Fire_p;
-  fireNightRain(5,4,30);
+  fireNightRain(5,4);
 }
 
 // CANDLELIGHT ---------------------------------------------------------
@@ -392,34 +274,27 @@ const TProgmemRGBPalette16 Candle_p FL_PROGMEM =
 
 void candleLight() {
   gCurrentPalette = Candle_p;
-  fireNightRain(2,4,30);
+  fireNightRain(4,1);
 }
 
-// SEXY TIME ---------------------------------------------- UwU -------
-// pink 0x76008B
-// purple 0x7800FF
-const TProgmemRGBPalette16 Sexy_p FL_PROGMEM =
+// PURPLE --------------------------------------------------------------
+const TProgmemRGBPalette16 Purple_p FL_PROGMEM =
 {  0x76008B,  0x76008B,  0x76008B,  0x76008B, 
    0x7800FF,  0x7800FF,  0x7800FF,  0x7800FF,
    0x76008B,  0x76008B,  0x76008B,  0x76008B, 
    0x7800FF,  0x7800FF,  0x7800FF,  0x7800FF};
 
-
-void sexyTime() {
-  gCurrentPalette = Sexy_p;
-  fireNightRain(4,8,30);
+void purple() {
+  gCurrentPalette = Purple_p;
+  fireNightRain(4,8);
 }
 
 // LIGHTNING -----------------------------------------------------------
 void thunder(int FLASHES){
   unsigned int dimmer = 1;
-  int randomNumber = random(150);
+  int randomNumber = random8(150);
   if(randomNumber != 1) {
-    if(upsideDown) {
-      strange();
-    } else {
-      rain();
-    }
+    rain();
   } else {
     for (int flashCounter = 0; flashCounter < random8(3,FLASHES); flashCounter++)
     {
@@ -434,18 +309,18 @@ void thunder(int FLASHES){
       }
       FastLED.show();
       //FastLED.showColor(CHSV(255, 0, 255/dimmer));
-      delay(random8(4,10));                 // each flash only lasts 4-10 milliseconds
+      FastLED.delay(random8(4,10));                 // each flash only lasts 4-10 milliseconds
       FastLED.showColor(CHSV(255, 0, 0));
       
-      if (flashCounter == 0) delay (150);   // longer delay until next flash after the leader
-      delay(50+random8(100));               // shorter delay between strikes  
+      if (flashCounter == 0) FastLED.delay (150);   // longer delay until next flash after the leader
+      FastLED.delay(50+random8(100));               // shorter delay between strikes
     }
     //delay(random8(FREQUENCY)*100);          // delay between strikes
   }
 }
 
 // ANIMATION STUFF DOWN HERE -------------------------------------------
-void fireNightRain(int TWINKLE_SPEED, int TWINKLE_DENSITY, int SECONDS_PER_PALETTE){
+void fireNightRain(int TWINKLE_SPEED, int TWINKLE_DENSITY){
   
   drawTwinkles( leds, TWINKLE_SPEED, TWINKLE_DENSITY);
   

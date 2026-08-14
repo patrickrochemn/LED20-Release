@@ -1,0 +1,27 @@
+.arduino-cli-home/
+.vscode-arduino-cli/
+
+# Java/Maven build output
+GUI/target/
+target/
+*.class
+
+# macOS/editor noise
+.DS_Store
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Local secrets and environment overrides
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Local logs and runtime data
+*.log
+GUI/src/main/resources/character*.json

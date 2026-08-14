@@ -5,7 +5,7 @@ import java.nio.charset.StandardCharsets;
 
 public class ArduinoBoard {
     
-    private SerialPort comPort;
+    private final SerialPort comPort;
 
     public ArduinoBoard(SerialPort comPort) {
         this.comPort = comPort;
@@ -14,53 +14,41 @@ public class ArduinoBoard {
     public void sendData(String data) {
         byte[] dataBytes = data.getBytes(StandardCharsets.UTF_8);
         comPort.writeBytes(dataBytes, dataBytes.length);
+        System.out.println("Sent data: " + data);
     }
 
-    // Send info when not in combat
-    public void sendRegularUpdate(char effect) {
-        /**
-         * Regular update includes:
-         * Current Effect
-         */
+    public String readAvailableText() {
+        int availableBytes = comPort.bytesAvailable();
+        if (availableBytes <= 0) {
+            return "";
+        }
 
-        String regularUpdateString = "";
-
-        // Indicator that packet is a regular update
-        regularUpdateString += "R";
-
-        // Current effect
-        regularUpdateString += effect;
-
-        sendData(regularUpdateString);
+        byte[] readBuffer = new byte[availableBytes];
+        int bytesRead = comPort.readBytes(readBuffer, readBuffer.length);
+        if (bytesRead <= 0) {
+            return "";
+        }
+        return new String(readBuffer, 0, bytesRead, StandardCharsets.UTF_8);
     }
 
-    // Send info when in combat
-    public void sendCombatUpdate() {
-        /**
-         * Combat update includes:
-         * Number of players
-         * Player HP percentages
-         * Player death saves
-         * Player conditions
-         * White separator led indices
-         */
-
-        String combatUpdateString = "";
-
-        // Indicator that packet is a combat update
-        combatUpdateString += "C";
-
-        // Number of players
-
-        // Player HP percentages
-
-        // Player death saves
-
-        // Player conditions
-
-        // White separator led indices
-
-        sendData(combatUpdateString);
+    public boolean isOpen() {
+        return comPort.isOpen();
     }
 
+    public void close() {
+        comPort.closePort();
+    }
+
+    public String getSystemPortName() {
+        return comPort.getSystemPortName();
+    }
+
+    public String getDescriptivePortName() {
+        return comPort.getDescriptivePortName();
+    }
+
+    @Override
+    public String toString() {
+        return getSystemPortName() + " - " + getDescriptivePortName();
+    }
 }

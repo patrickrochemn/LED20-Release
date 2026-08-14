@@ -1,44 +1,69 @@
 package org.led20.backend;
 
 import java.util.List;
-import java.io.OutputStream;
-import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import com.fazecast.jSerialComm.*;
 
 public class ArduinoManager {
     
-    private List<ArduinoBoard> connectedBoards = new ArrayList<>();
+    private static List<ArduinoBoard> connectedBoards = new ArrayList<>(5);
 
-    public void connectToBoard(String portDescription) {
-        SerialPort comPort = SerialPort.getCommPort(portDescription);
+    public static SerialPort[] getAvailablePorts() {
+        return SerialPort.getCommPorts();
+    }
+
+    public static boolean connectToBoard(String portName) {
+        for (ArduinoBoard board : connectedBoards) {
+            if (board.getSystemPortName().equals(portName) && board.isOpen()) {
+                System.out.println("Already connected to board at port " + portName + ".");
+                return true;
+            }
+        }
+
+        SerialPort comPort = SerialPort.getCommPort(portName);
         comPort.setBaudRate(9600);
+        comPort.setComPortTimeouts(SerialPort.TIMEOUT_READ_SEMI_BLOCKING, 250, 250);
         if (comPort.openPort()) {
             connectedBoards.add(new ArduinoBoard(comPort));
+            System.out.println("Successfully connected to board at port " + portName + ".");
+            System.out.println("Connected boards: " + connectedBoards.size());
+            return true;
         } else {
-            System.err.println("Failed to connect to board at port " + portDescription + ".");
+            System.err.println("Failed to connect to board at port " + portName + ".");
+            return false;
         }
     }
 
-    public void WriteToPort(String portDescription, boolean devMode, String portWriteString) {
-        if (!devMode) {
-            // write to port
-            byte[] bytes = portWriteString.getBytes(StandardCharsets.UTF_8);
-            
-            SerialPort comPort = SerialPort.getCommPort(portDescription);
-            OutputStream out = comPort.getOutputStream();
-            try {
-                out.write(bytes);
-                out.close();
-                System.out.print("NO ERRORS\t");
-            } catch (Exception e) {
-                e.printStackTrace();
-            }
-            comPort.flushIOBuffers();
-        } else {
-            System.out.println("DEV MODE: " + portWriteString);
+    public static void sendData(String data) {
+        System.out.println("Connected boards: " + connectedBoards.size());
+        for (ArduinoBoard board : connectedBoards) {
+            System.out.println("Sending data to board at port " + board + ".");
+            board.sendData(data);
         }
-        System.out.println("Done writing.\n");
+    }
+
+    public static String readAvailableText() {
+        StringBuilder text = new StringBuilder();
+        for (ArduinoBoard board : connectedBoards) {
+            if (board.isOpen()) {
+                String boardText = board.readAvailableText();
+                if (!boardText.isBlank()) {
+                    text.append(board.getSystemPortName()).append(": ").append(boardText);
+                }
+            }
+        }
+        return text.toString();
+    }
+
+    public static boolean hasConnections() {
+        return connectedBoards.stream().anyMatch(ArduinoBoard::isOpen);
+    }
+
+    public static void disconnectAll() {
+        for (ArduinoBoard board : connectedBoards) {
+            board.close();
+        }
+        connectedBoards.clear();
     }
 
 }
