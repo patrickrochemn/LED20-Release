@@ -5,22 +5,25 @@ import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
+import org.led20.backend.ArduinoManager;
+import org.led20.backend.DataStringBuilder;
+
 public class SelectEffects extends JPanel {
 
     String effects[] = {
-        "Sakura", "Morning", "Fire", "Flashbang", "Thunder",
-        "Upside Down", "Day", "Water", "UwU", "Snow",
-        "Big Storm", "Evening", "Candles", "Cyber", "Rain",
+        "Cherry", "Morning", "Fire", "Flashbang", "Thunder",
+        "Day", "Water", "Purple", "Snow",
+        "Evening", "Candles", "Cyber", "Rain",
         "Winter", "Night", "Forest", "Divine", "Typhoon",
         "Off",
     };
         
     String effectChars[] = {
             "h","m","F","f","U",
-            "?","d","w","u","s",
-            "A","e","c","b","r",
+            "d","w","u","s",
+            "e","c","b","r",
             "W","n","t","V","T",
-            "R", "1"
+            "X"
     };
 
     char effect = 'w'; // default is 'w' for water
@@ -99,6 +102,8 @@ public class SelectEffects extends JPanel {
                         if(e.getActionCommand().equals(effects[i])) {
                             effect = effectChars[i].charAt(0);
                             System.out.println("Effect: " + effect);
+                            String dataString = DataStringBuilder.nonCombatString(effect);
+                            ArduinoManager.sendData(dataString);
                         }
                     }
                 }

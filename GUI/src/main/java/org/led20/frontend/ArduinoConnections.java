@@ -2,6 +2,9 @@ package org.led20.frontend;
 
 import com.fazecast.jSerialComm.SerialPort;
 import javax.swing.*;
+
+import org.led20.backend.ArduinoManager;
+
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -79,15 +82,15 @@ public class ArduinoConnections extends JPanel {
         if (selectedPortName != null && !selectedPortName.isEmpty()) {
             new Thread(() -> {
                 try {
-                    SerialPort selectedPort = SerialPort.getCommPort(selectedPortName);
-                    selectedPort.setBaudRate(9600); // maybe make adjustable later - ideally automatically detected based on board type
-
-                    if (selectedPort.openPort()) {
-                        connectionStatus.append("Connected to " + selectedPortName + "\n");
-                        // Store the connected port reference if needed for later use
-                    } else {
-                        connectionStatus.append("Failed to connect to " + selectedPortName + "\n");
-                    }
+                    ArduinoManager.connectToBoard(selectedPortName);
+                    // SerialPort selectedPort = SerialPort.getCommPort(selectedPortName);
+                    // // selectedPort.setBaudRate(9600); // maybe make adjustable later - ideally automatically detected based on board type
+                    // if (selectedPort.openPort()) {
+                    //     connectionStatus.append("Connected to " + selectedPortName + "\n");
+                    //     // Store the connected port reference if needed for later use
+                    // } else {
+                    //     connectionStatus.append("Failed to connect to " + selectedPortName + "\n");
+                    // }
                 } catch (Exception e) {
                     connectionStatus.append("Error: " + e.getMessage() + "\n");
                 }
